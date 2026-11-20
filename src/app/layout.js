@@ -103,6 +103,9 @@ export const metadata = {
     ],
   },
   manifest: "/site.webmanifest",
+  verification: {
+      google: process.env.GSC_VERIFICATION_TOKEN,
+    },
 };
 
 const jsonLd = {
