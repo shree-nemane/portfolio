@@ -96,21 +96,38 @@ export default function ContactForm() {
         <div
           role="status"
           aria-live="polite"
-          className="py-8 border-y border-neutral-300 flex flex-col gap-4 animate-fade-in"
+          className="w-full flex flex-col font-sans transition-opacity duration-300"
         >
-          <div className="flex items-center gap-2">
-            <span className="h-1.5 w-1.5 rounded-full bg-emerald-600 animate-pulse" />
-            <span className="text-[11px] font-mono uppercase tracking-widest text-neutral-600">
-              DISPATCH CONFIRMED
+          {/* ROW 1: Greeting & delivery status matching form header */}
+          <div className="flex items-center justify-between py-3 sm:py-3.5 border-neutral-300/80">
+            <span className="font-sans italic text-base sm:text-lg text-ink">
+              Note sent.
+              <br />
+              Talk soon !!
+            </span>
+            <span className="text-[11px] tracking-[0.24em] text-neutral-500 uppercase select-none font-sans">
+              [ DELIVERED ]
             </span>
           </div>
-          <h3 className="text-2xl sm:text-3xl font-bold tracking-tight text-ink font-sans">
-            Thank you.
-          </h3>
-          <p className="text-sm text-neutral-700 leading-relaxed max-w-md font-sans">
-            {statusText}
-          </p>
-          <div className="pt-2">
+
+          {/* ROW 2: Primary Thank-You response formatted within line-by-line border */}
+          <div className="flex flex-col py-4 sm:py-5 border-y border-neutral-300/80 gap-2">
+            <span className="font-sans text-sm sm:text-base font-semibold text-ink">
+              Thank you for reaching out.
+            </span>
+            <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed font-sans max-w-md">
+              {statusText || "Your note has arrived safely. I'll read through your details and get back to you shortly."}
+            </p>
+          </div>
+
+          {/* ROW 3: Direct confirmation receipt showing the email sent from */}
+          <div className="flex items-center justify-between py-3 sm:py-3.5 border-b border-neutral-300/80 text-xs text-neutral-500 font-sans">
+            <span>Sent from</span>
+            <span className="text-ink font-medium">{email}</span>
+          </div>
+
+          {/* ACTION: SEND ANOTHER NOTE (Matches form right-aligned pill button) */}
+          <div className="pt-6 sm:pt-8 flex justify-end items-center">
             <button
               type="button"
               onClick={() => {
@@ -118,10 +135,15 @@ export default function ContactForm() {
                 setMessage("");
                 setEmail("");
                 setReason("");
+                setStatusText("");
+                setErrors({});
               }}
-              className="text-xs font-mono uppercase tracking-wider underline hover:text-black transition-colors cursor-pointer"
+              className="bg-neutral-900 text-white hover:bg-neutral-800 active:scale-95 transition-all duration-200 rounded-full px-4 sm:px-6 py-2 sm:py-2.5 text-xs font-medium tracking-wide shadow-2xs hover:shadow-xs cursor-pointer inline-flex items-center group"
             >
-              ← Send another note
+              <span>SEND ANOTHER NOTE</span>
+              <span className="inline-block transition-transform duration-300 group-hover:translate-x-1.5 font-light" aria-hidden="true">
+                →
+              </span>
             </button>
           </div>
         </div>
@@ -168,8 +190,8 @@ export default function ContactForm() {
                 className="w-full bg-transparent text-sm sm:text-base text-ink placeholder:text-neutral-400 placeholder:font-normal focus:outline-hidden font-sans"
               />
               {errors.email && (
-                <span className="text-[11px] font-mono text-red-600 uppercase shrink-0 pl-2">
-                  {errors.email}
+                <span className="text-[11px] font-sans text-neutral-600 uppercase shrink-0 pl-2 tracking-wide select-none">
+                  [ {errors.email} ]
                 </span>
               )}
             </div>
@@ -222,21 +244,35 @@ export default function ContactForm() {
                 className="w-full bg-transparent text-sm sm:text-base text-ink placeholder:text-neutral-400 placeholder:font-normal focus:outline-hidden resize-none leading-relaxed font-sans"
               />
               {errors.message && (
-                <span className="block text-[11px] font-mono text-red-600 uppercase pt-1">
-                  {errors.message}
+                <span className="block text-[11px] font-sans text-neutral-600 uppercase pt-1 tracking-wide select-none">
+                  [ {errors.message} ]
                 </span>
               )}
             </div>
           </div>
 
-          {/* SUBMISSION ERROR ALERT */}
+          {/* SUBMISSION NOTICE / ERROR */}
           {status === "error" && statusText && (
             <div
               role="alert"
-              className="mt-4 p-3 border border-red-500/30 bg-red-50/50 text-red-700 text-xs font-sans flex items-center gap-2"
+              className="mt-4 py-3 px-3.5 border border-neutral-300/90 bg-neutral-100/70 flex items-start justify-between gap-3 font-sans transition-all duration-200 text-ink"
             >
-              <span className="font-mono font-bold text-red-600">!</span>
-              <span>{statusText}</span>
+              <div className="flex items-start gap-2.5 min-w-0">
+                <span className="text-[11px] tracking-[0.2em] uppercase text-neutral-500 font-sans shrink-0 pt-0.5 select-none">
+                  [ NOTICE ]
+                </span>
+                <p className="text-xs text-neutral-700 font-sans leading-relaxed">
+                  {statusText}
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setStatus("idle")}
+                aria-label="Dismiss notice"
+                className="text-xs text-neutral-400 hover:text-ink transition-colors shrink-0 cursor-pointer font-sans"
+              >
+                ✕
+              </button>
             </div>
           )}
 

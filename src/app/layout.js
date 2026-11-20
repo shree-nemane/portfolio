@@ -1,6 +1,7 @@
 import { Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { PageTransitionProvider } from "../components/PageTransition";
+import GoogleAnalytics from "./GoogleAnalytics";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
   variable: "--font-plus-jakarta",
@@ -147,6 +148,7 @@ export default function RootLayout({ children }) {
         />
       </head>
       <body className="min-h-full flex flex-col font-sans">
+        <GoogleAnalytics />
         <PageTransitionProvider>{children}</PageTransitionProvider>
       </body>
     </html>
