@@ -57,7 +57,7 @@ export default function ProjectEditorialView({ project }) {
       {/* ========================================================================= */}
       <nav className="w-full max-w-6xl mx-auto pt-8 sm:pt-12 px-6 sm:px-10 flex items-center justify-between select-none">
         <Link
-          href={`/work?project=${project.slug}`}
+          href="/work"
           data-transition-label="WORK GALLERY"
           className={`inline-flex items-center gap-2 text-xs font-mono uppercase border-y ${backbuttonborder} p-2 tracking-widest ${mutedTextClass} hover:opacity-100 transition-opacity cursor-pointer`}
         >
@@ -231,7 +231,7 @@ export default function ProjectEditorialView({ project }) {
                     <Image
                       data-hero-image="true"
                       src={resolveAsset(project.image)}
-                      alt={project.alt ?? project.title}
+                      alt={project.alt?.trim() ? project.alt : project.title}
                       width={600}
                       height={1233}
                       priority
@@ -246,7 +246,7 @@ export default function ProjectEditorialView({ project }) {
                     <Image
                       data-hero-image="true"
                       src={resolveAsset(project.image)}
-                      alt={project.alt ?? project.title}
+                      alt={project.alt?.trim() ? project.alt : project.title}
                       width={1600}
                       height={1200}
                       priority
@@ -320,9 +320,9 @@ export default function ProjectEditorialView({ project }) {
             <section className={`border-t ${borderRuleClass} pt-10 grid grid-cols-1 md:grid-cols-2 gap-8 sm:gap-16`}>
               {project.challenge && (
                 <div className="flex flex-col gap-3">
-                  <span className="text-[11px] font-mono tracking-widest text-neutral-400 uppercase">
+                  <h2 className="text-[11px] font-mono tracking-widest text-neutral-400 uppercase">
                     {project.challengeTitle || "01 / THE CHALLENGE"}
-                  </span>
+                  </h2>
                   <p className={`text-sm sm:text-base leading-relaxed font-normal ${isExperiment ? "text-neutral-300" : "text-neutral-700"}`}>
                     {project.challenge}
                   </p>
@@ -331,9 +331,9 @@ export default function ProjectEditorialView({ project }) {
 
               {project.solution && (
                 <div className="flex flex-col gap-3">
-                  <span className="text-[11px] font-mono tracking-widest text-neutral-400 uppercase">
+                  <h2 className="text-[11px] font-mono tracking-widest text-neutral-400 uppercase">
                     {project.solutionTitle || "02 / THE ARCHITECTURE & SOLUTION"}
-                  </span>
+                  </h2>
                   <p className={`text-sm sm:text-base leading-relaxed font-normal ${isExperiment ? "text-neutral-300" : "text-neutral-700"}`}>
                     {project.solution}
                   </p>
@@ -346,9 +346,9 @@ export default function ProjectEditorialView({ project }) {
           {project.sections && Array.isArray(project.sections) && project.sections.map((section, sIdx) => (
             <section key={sIdx} className={`border-t ${borderRuleClass} pt-8 sm:pt-10 flex flex-col gap-4`}>
               {section.title && (
-                <span className="text-[11px] font-mono tracking-widest text-neutral-400 uppercase">
+                <h2 className="text-[11px] font-mono tracking-widest text-neutral-400 uppercase">
                   [ {section.title} ]
-                </span>
+                </h2>
               )}
               {section.content && (
                 <p className={`text-sm sm:text-base leading-relaxed font-normal max-w-3xl ${bodyTextClass}`}>
@@ -407,9 +407,9 @@ export default function ProjectEditorialView({ project }) {
           {/* TOPIC / COLOR PALETTE SWATCHES (Optional) */}
           {project.palette && project.palette.length > 0 && (
             <section className={`border-t ${borderRuleClass} pt-10 flex flex-col gap-5`}>
-              <span className="text-[11px] font-mono tracking-widest text-neutral-400 uppercase">
+              <h2 className="text-[11px] font-mono tracking-widest text-neutral-400 uppercase">
                 {project.paletteTitle || "[ COLOR IDENTITY & TOKENS ]"}
-              </span>
+              </h2>
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6">
                 {project.palette.map((color, idx) => (
                   <div key={idx} className="flex flex-col gap-2.5">
@@ -437,9 +437,9 @@ export default function ProjectEditorialView({ project }) {
           {/* TOPIC / TYPOGRAPHY SYSTEM (Optional) */}
           {project.typography && (
             <section className={`border-t ${borderRuleClass} pt-10 flex flex-col gap-5`}>
-              <span className="text-[11px] font-mono tracking-widest text-neutral-400 uppercase">
+              <h2 className="text-[11px] font-mono tracking-widest text-neutral-400 uppercase">
                 {project.typographyTitle || "[ TYPOGRAPHIC SYSTEM ]"}
-              </span>
+              </h2>
               <div className="flex flex-col gap-4">
                 <div className="flex flex-col sm:flex-row sm:items-baseline gap-2 sm:gap-6">
                   <span className={`text-2xl sm:text-3xl font-bold tracking-tight ${isExperiment ? "text-white" : "text-neutral-900"}`}>

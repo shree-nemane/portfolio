@@ -14,6 +14,20 @@ export const metadata = {
     title: "Contact | Shree Nemane",
     description: "Let's create together. Have an idea, a project, or want to collaborate?",
     url: "/contact",
+    images: [
+      {
+        url: "/shree-standing.webp",
+        width: 688,
+        height: 688,
+        alt: "Shree Nemane — Creative Developer",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Contact & Project Inquiries | Shree Nemane",
+    description: "Let's create together. Reach out to Shree Nemane — Creative Developer & Software Engineer for digital collaborations, web applications, and new projects.",
+    images: ["/shree-standing.webp"],
   },
 };
 

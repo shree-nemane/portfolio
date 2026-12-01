@@ -16,7 +16,7 @@ export const projects = [
     logo: "/work-assets/at_ease.png",
     cardBg: "bg-white",
     image: "/work-slug-assets/atease-ui.webp",
-    alt: "",
+    alt: "At Ease Pest Control Website Interface Showcase",
     discipline: "BUSINESS WEBSITE & SERVICE PLATFORM",
     metrics: [
       { label: "Role", value: "Web Development" },
@@ -106,7 +106,7 @@ export const projects = [
     logo: "/work-assets/yajurved_construction.png",
     cardBg: "bg-white",
     image: "/work-slug-assets/yajurved-ui.webp",
-    alt: "",
+    alt: "Yajurved Construction Corporate Real Estate Platform",
     discipline: "REAL ESTATE & CONSTRUCTION WEBSITE",
     metrics: [
       { label: "Role", value: "Web Developer" },
@@ -142,12 +142,12 @@ export const projects = [
     type: "mobile",
     category: "Mobile Application",
     year: "2026",
-    role: "Android Developement & Backend Engineering",
+    role: "Android Development & Backend Engineering",
     client: "Personal Project",
-    repoUrl:'https://github.com/shree-nemane/SIT',
+    repoUrl: "https://github.com/shree-nemane/SIT",
     tagline: "Intentional Connection Platform",
     description:
-      "Stay In Touch is a application designed to help users organize meaningful connections and maintain regular contact with friends, family, and important people in their lives.",
+      "Stay In Touch is an application designed to help users organize meaningful connections and maintain regular contact with friends, family, and important people in their lives.",
     logo: "/work-assets/stay_in_touch.png",
     cardBg: "bg-white",
     image: "/work-slug-assets/sit-ui.webp",
@@ -176,7 +176,7 @@ export const projects = [
     challenge:
       "People often struggle to consistently maintain important personal relationships because conversations, follow-ups, and meaningful details can be difficult to organize over time.",
     solution:
-      "We developed a application intended to help users keep track of personal connections, organize relationship information, and support more intentional communication.",
+      "We developed an application intended to help users keep track of personal connections, organize relationship information, and support more intentional communication.",
   },
   {
   id: "herdhelp",
@@ -195,7 +195,7 @@ export const projects = [
   logo: "/work-assets/herd-help-logo.png",
   cardBg: "bg-white",
   image: "/work-slug-assets/herdhelp-ui.webp",
-  alt: "",
+  alt: "HerdHelp Agricultural Management Platform Interface",
   discipline: "LIVESTOCK MANAGEMENT & AGRICULTURAL TECHNOLOGY",
   metrics: [
     { label: "Role", value: "UI/UX Revamp & Frontend Development" },
@@ -256,7 +256,7 @@ export const projects = [
     logo: "",
     cardBg: "bg-slate-950",
     image: "",
-    alt: "",
+    alt: "Explainable Forensic Audio Intelligence Platform Architecture",
     discipline: "FORENSIC AI & EXPLAINABLE ML",
     metrics: [
       { label: "Type", value: "Forensic AI Experiment" },

@@ -608,11 +608,10 @@ useEffect(() => {
             <div className="absolute inset-0">
               <Image
                 src="/intro-book-effect.webp"
-                alt="Book"
+                alt="Architectural sketchbook and design philosophy notes"
                 width={1920}
                 height={1280}
                 sizes="100vw"
-                priority
                 className="h-full w-full object-cover"
               />
             </div>

@@ -164,8 +164,6 @@ export default function ContactForm() {
           <div className="flex items-center justify-between py-3 sm:py-3.5  border-neutral-300/80">
             <span className="font-sans italic text-base sm:text-lg text-ink">
               Send me a note
-              <br />
-              Hii !!
             </span>
           </div>
 

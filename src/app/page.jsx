@@ -1,7 +1,7 @@
-import React from 'react';
-import Image from 'next/image';
-import Link from 'next/link';
-import Navbar from '../components/Navbar';
+import React from "react";
+import Image from "next/image";
+import Link from "next/link";
+import Navbar from "../components/Navbar";
 import { projects } from "../data/projects";
 
 /**
@@ -33,7 +33,7 @@ export default function Home() {
               View Gallery
             </span>
             <span className="text-xs font-normal text-neutral-400">
-              ({String(projects.length).padStart(2, '0')})
+              ({String(projects.length).padStart(2, "0")})
             </span>
             <span className="inline-block text-xs transition-transform duration-300 group-hover:translate-x-1">
               →

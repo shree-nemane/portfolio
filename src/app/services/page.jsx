@@ -15,6 +15,21 @@ export const metadata = {
     description:
       "Design and full-stack web engineering services by Shree Nemane. Building fast, responsive websites, mobile applications, and custom systems automation tools.",
     url: "/services",
+    images: [
+      {
+        url: "/shree-standing.webp",
+        width: 688,
+        height: 688,
+        alt: "Shree Nemane — Services & Capabilities",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Services & Capabilities | Shree Nemane",
+    description:
+      "Design and full-stack web engineering services by Shree Nemane. Building fast, responsive websites, mobile applications, and custom systems automation tools.",
+    images: ["/shree-standing.webp"],
   },
 };
 

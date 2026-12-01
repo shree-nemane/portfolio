@@ -53,6 +53,38 @@ export default async function ProjectPage({ params }) {
     notFound();
   }
 
-// Render the Modular Editorial Storytelling Canvas (automatically adapts for web, mobile, and lab experiments)
-  return <ProjectEditorialView project={project} />;
+  const isApp = project.type === "mobile" || project.type === "desktop";
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": isApp ? "SoftwareApplication" : "CreativeWork",
+    name: project.title,
+    headline: project.tagline || project.title,
+    description: project.description,
+    url: `https://shreenemane.pages.dev/work/${project.slug}`,
+    ...(project.image ? { image: `https://shreenemane.pages.dev${project.image}` } : {}),
+    author: {
+      "@type": "Person",
+      name: "Shree Nemane",
+      url: "https://shreenemane.pages.dev",
+    },
+    ...(project.year ? { dateCreated: project.year } : {}),
+    ...(project.category ? { genre: project.category } : {}),
+    ...(isApp
+      ? {
+          applicationCategory: project.type === "mobile" ? "MobileApplication" : "DesktopApplication",
+          operatingSystem: project.type === "mobile" ? "Android, iOS" : "Windows",
+        }
+      : {}),
+  };
+
+  // Render the Modular Editorial Storytelling Canvas with route-level structured data
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      <ProjectEditorialView project={project} />
+    </>
+  );
 }

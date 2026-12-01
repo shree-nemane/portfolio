@@ -67,7 +67,7 @@ export const metadata = {
       "Your idea, built and shipped. High-performance web applications, mobile platforms, and desktop tools.",
     images: [
       {
-        url: "/shree-standing.png",
+        url: "/shree-standing.webp",
         width: 688,
         height: 688,
         alt: "Shree Nemane — Creative Developer",
@@ -79,7 +79,7 @@ export const metadata = {
     title: "Shree Nemane — Creative Developer & Software Engineer",
     description:
       "Your idea, built and shipped. High-performance web applications, mobile platforms, and desktop tools.",
-    images: ["/shree-standing.png"],
+    images: ["/shree-standing.webp"],
   },
   robots: {
     index: true,

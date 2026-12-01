@@ -2,7 +2,6 @@ import React from "react";
 import Link from "next/link";
 import Navbar from "../../components/Navbar";
 import { projects } from "../../data/projects";
-import KineticText from "../../components/KineticText";
 import ParallaxCard from "../../components/ParallaxCard";
 
 export const metadata = {
@@ -17,13 +16,28 @@ export const metadata = {
     description:
       "Curated archive of production digital products, mobile applications, desktop systems, and software engineering experiments by Shree Nemane.",
     url: "/work",
+    images: [
+      {
+        url: "/shree-standing.webp",
+        width: 688,
+        height: 688,
+        alt: "Shree Nemane — Work & Production Cases",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Work & Production Cases | Shree Nemane",
+    description:
+      "Curated archive of production digital products, mobile applications, desktop systems, and software engineering experiments by Shree Nemane.",
+    images: ["/shree-standing.webp"],
   },
 };
 
 /**
  * WorkPage (React Server Component)
  * Curated archive of production digital products, experiments, and technical skills.
- * Leverages client components (<ParallaxCard />, <KineticText />)
+ * Leverages client components (<ParallaxCard />)
  * for micro-interactions while retaining server-rendered speed and SEO efficiency.
  */
 export default function WorkPage() {
@@ -59,13 +73,14 @@ export default function WorkPage() {
         {/* Intro / Header identity */}
         <section className="flex flex-col gap-10 items-end">
           <div className="flex flex-col gap-1">
-            <p className="text-xl sm:text-3xl md:text-4xl text-white font-semibold ">
+            <h1 className="text-xl sm:text-3xl md:text-4xl text-white font-semibold">
+              <span className="sr-only">Work Archive &amp; Production Cases — </span>
               <span className="block overflow-hidden">
                 <span className="inline-block py-1 animate-mask-slide-up [animation-delay:80ms]">
                   ^_^ Always find something to confuse me 
                 </span>
               </span>
-            </p>
+            </h1>
           </div>
 
           {/* About narrative */}
@@ -113,9 +128,9 @@ export default function WorkPage() {
           {/* Left Column: Products */}
           <div className="flex flex-col gap-4 max-w-xl">
             <div className="flex items-center justify-between pb-1 border-b border-border-dark">
-              <h3 className="text-sm sm:text-base font-semibold tracking-tight text-white">
+              <h2 className="text-sm sm:text-base font-semibold tracking-tight text-white">
                 Products
-              </h3>
+              </h2>
             </div>
             <div className="flex flex-col divide-y divide-white/5">
               {currentProducts.map((item, idx) => (
@@ -139,9 +154,9 @@ export default function WorkPage() {
           {/* Right Column: Skills */}
           <div className="flex w-full flex-col justify-start gap-4 max-w-xl justify-self-end">
             <div className="flex items-center justify-between pb-1 border-b border-border-dark">
-              <h3 className="text-sm sm:text-base font-semibold tracking-tight text-white">
+              <h2 className="text-sm sm:text-base font-semibold tracking-tight text-white">
                 Skills
-              </h3>
+              </h2>
             </div>
             <div className="flex flex-col divide-y divide-white/5">
               {skills.map((item, idx) => (
@@ -158,9 +173,9 @@ export default function WorkPage() {
         <section className="flex flex-col gap-6 pt-6 border-t border-border-dark">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
             <div className="flex flex-col gap-1">
-              <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-white">
+              <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-white">
                Products &amp; Platforms
-              </h3>
+              </h2>
             </div>
             <span className="text-xs text-neutral-400 font-mono">
               ({String(primaryProjects.length).padStart(2, "0")} Selected Cases)
@@ -208,9 +223,9 @@ export default function WorkPage() {
         <section className="flex flex-col gap-6 pt-6 border-t border-border-dark">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
             <div className="flex flex-col gap-1">
-              <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-white">
+              <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-white">
                 Explorations
-              </h3>
+              </h2>
             </div>
             <span className="text-xs text-neutral-400 font-mono">
               ({String(experimentProjects.length).padStart(2, "0")} Explorations)
